@@ -1,3 +1,4 @@
+import ollama
 from google import genai
 from dotenv import load_dotenv
 
@@ -17,3 +18,15 @@ def ask_gemini(contents: str) -> str:
         raise e
 
     return response.text
+
+
+def ask_qwen(contents: str) -> str:
+    try:
+        response = ollama.chat(
+            "qwen3:4b-instruct",
+            [{"role": "user", "content": contents}],
+            stream=False
+        )
+    except Exception as e:
+        raise e
+    return response.message.content

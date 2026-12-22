@@ -1,7 +1,6 @@
-from typing import List
 from ..schemas.article import Article
 from ..schemas.insight import Insight
-from ..core.llm_client import ask_gemini
+from ..core.llm_client import ask_qwen
 from ..models import Request
 from ..db import Session
 
@@ -9,7 +8,7 @@ from ..db import Session
 class AnalyzerService:
 
     def __init__(self):
-        self.ask = ask_gemini
+        self.ask = ask_qwen
 
     def __generate_prompt(self, article: Article):
         prompt = (

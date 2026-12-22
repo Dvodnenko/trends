@@ -17,6 +17,7 @@ dependencies = [
     "alembic (>=1.16.5,<2.0.0)",
     "psycopg2-binary (>=2.9.11,<3.0.0)",
     "google-genai (>=1.44.0,<2.0.0)",
+    "ollama (>=0.6.5,<0.7.0)",
 ]
 
 
