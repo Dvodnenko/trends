@@ -1,6 +1,6 @@
 from fastapi import APIRouter
 
-from ..dependencies.articles import RedditArticles, RedditArticle
+from ...scrappers import get_top_articles, get_single_article
 
 
 articles_router = APIRouter(
@@ -10,9 +10,9 @@ articles_router = APIRouter(
 
 
 @articles_router.get("/reddit/all", tags=["reddit"])
-def get_reddit_articles(data: RedditArticles):
-    return data
+def get_reddit_articles():
+    return get_top_articles()
 
 @articles_router.get("/reddit", tags=["reddit"])
-def get_reddit_article(data: RedditArticle):
-    return data
+def get_reddit_article(post_id: str):
+    return get_single_article(post_id)

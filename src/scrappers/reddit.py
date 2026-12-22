@@ -2,7 +2,7 @@ from ..schemas.article import Article
 from ..core.reddit_client import get_reddit_client
 
 
-def get_reddit_top(subreddit: str = "news", limit: int = 5) -> list[Article]:
+def get_top_articles(subreddit: str = "news", limit: int = 5) -> list[Article]:
     reddit = get_reddit_client()
     articles = []
     for submission in reddit.subreddit(subreddit).hot(limit=limit):
@@ -17,7 +17,7 @@ def get_reddit_top(subreddit: str = "news", limit: int = 5) -> list[Article]:
     return articles
 
 
-def get_reddit_article(post_id: str) -> Article:
+def get_single_article(post_id: str) -> Article:
     reddit = get_reddit_client()
     submission = reddit.submission(id=post_id)
 
