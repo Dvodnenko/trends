@@ -18,6 +18,7 @@ dependencies = [
     "psycopg2-binary (>=2.9.11,<3.0.0)",
     "google-genai (>=1.44.0,<2.0.0)",
     "ollama (>=0.6.5,<0.7.0)",
+    "pymilvus (>=3.0.5,<4.0.0)",
 ]
 
 
