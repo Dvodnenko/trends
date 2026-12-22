@@ -24,24 +24,23 @@ class AnalyzerService:
             save: bool = False
     ) -> Insight:
         insight: Insight = None
+        
+        prompt = self.__generate_prompt(article)
+        reason = self.ask(prompt)
+        insight = Insight(
+            source=article.source,
+            title=article.title,
+            url=article.url,
+            id=article.id,
+            score=article.score,
+            created_at=article.created_at,
+            reason=reason,
+        )   
 
-        with Session() as session:
-            prompt = self.__generate_prompt(article)
-            reason = self.ask(prompt)
-            insight = Insight(
-                source=article.source,
-                title=article.title,
-                url=article.url,
-                id=article.id,
-                score=article.score,
-                created_at=article.created_at,
-                reason=reason,
-            )
-
-            if save:
+        if save:
+            with Session() as session:
                 req = Request(prompt=prompt, response=reason)
                 session.add(req)
-
-        if save: session.commit()
+                session.commit()
 
         return insight
